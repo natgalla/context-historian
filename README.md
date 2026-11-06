@@ -100,7 +100,7 @@ The historian builds a bibliography of external sources consulted during a sessi
    CITE: slug=<kebab-slug> url=<url-or-path> accessed=<YYYY-MM-DD>
    ```
 
-   Optionally, immediately after a `CITE:`, emit a `CITE-SUMMARY:` tag with a one-sentence statement of what the source established:
+   Immediately after a `CITE:`, also emit a `CITE-SUMMARY:` tag with a one-sentence statement of what the source established:
 
    ```
    CITE-SUMMARY: slug=<kebab-slug> conclusion="<one sentence>"

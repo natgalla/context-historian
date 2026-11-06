@@ -27,7 +27,7 @@ If local docs answer the question fully, stop here — do not go to the web.
 
 ## Step 3 — Fall back to the web
 
-If neither local docs nor the bibliography answer the question, search the web. Use targeted queries — prefer official docs, changelogs, and RFCs over blog posts or Stack Overflow unless the question is about a known common pattern.
+If local docs don't answer the question (or don't exist), search the web. Use targeted queries — prefer official docs, changelogs, and RFCs over blog posts or Stack Overflow unless the question is about a known common pattern.
 
 When fetching a URL, read only the sections relevant to the question. Do not summarize the whole page.
 

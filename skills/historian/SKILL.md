@@ -441,12 +441,12 @@ Update `<!-- last-updated -->` on every write. Fold counts into Step 5 report.
 
 **Skip this step entirely** when `ARCS.md` doesn't exist or has no open arcs.
 
-**Lazy pre-check (before reading arc entries):** grep for `opened:` dates on open arcs (`closed: —`). If no open arc has `opened` more than 45 days ago, skip entirely — the stale threshold is 60 days.
+**Lazy pre-check (before reading arc entries):** grep for `opened:` dates on open arcs (`closed: —`). If no open arc has `opened` more than 20 days ago, skip entirely — the stale threshold is 30 days.
 
-For each open arc (`closed = —`), compute days since `opened` and days since last `source` appearance. Surface arcs where age > 60 days AND last source > 30 days ago:
+For each open arc (`closed = —`), compute days since `opened` and days since last `source` appearance. Surface arcs where age > 30 days AND last source > 14 days ago:
 
 ```
-Stale arcs (open >60 days, quiet >30 days): [arc-slug] (opened YYYY-MM-DD, last seen YYYY-MM-DD) — confirm still active or close manually in ARCS.md
+Stale arcs (open >30 days, quiet >14 days): [arc-slug] (opened YYYY-MM-DD, last seen YYYY-MM-DD) — confirm still active or close manually in ARCS.md
 ```
 
 Do **not** auto-close stale arcs.

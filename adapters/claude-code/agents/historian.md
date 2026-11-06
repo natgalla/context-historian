@@ -366,13 +366,32 @@ Global entry format:
 
 - **Source:** <url or file path>
 - **Accessed:** <first-seen date>
-- **Subject:** <subject value>
-- **Type:** <type value>
+- **Subject:** <subject tag if known>  ← omit if unknown
+- **Type:** <source type>  ← omit if unknown
+- **Expires:** <YYYY-MM-DD>  ← omit for permanent types; see TTL table below
 - **Conclusion:** <one sentence from CITE-SUMMARY>  ← blank if no CITE-SUMMARY ever recorded
 - **Influence:** <N> decisions across <M> projects
 - **Projects:** <name>[, ...]
 - **Sessions:** <YYYY-MM-DD>[, ...]
 ```
+
+**Expires TTL table** — compute as `Accessed + TTL`:
+
+| Type | TTL |
+|---|---|
+| `academic` | 24 months |
+| `official-docs` | 12 months |
+| `community-guide` | 6 months |
+| `github-repo` | 6 months |
+| `news` | 3 months |
+| `pricing-tool` | 3 months |
+| `github-issue-or-pr` | permanent (omit `Expires`) |
+| `ci-artifact` | permanent (omit `Expires`) |
+| unknown / no type | omit `Expires` |
+
+**On new entry write:** compute `Expires` from `Accessed` + TTL. For permanent types or missing type, omit the field entirely — do not write `Expires: permanent` or any placeholder.
+
+**On existing entry upsert:** if `Expires` is absent and the entry has a `Type` that is not permanent, add it now using the stored `Accessed` date + TTL.
 
 Update `<!-- last-updated -->` on every write.
 
