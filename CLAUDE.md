@@ -20,6 +20,8 @@ If `/load` is invoked with no arguments, explain that the prompt-submit hook alr
 ## Researcher agent
 Delegate factual questions that require reading documentation to the **researcher** agent — API behavior, library docs, version constraints, external specs. Do not answer from memory or fetch docs inline.
 
+After fetching sources, the researcher cross-references `~/.claude/history/bibliography.md`. When a URL matches an existing entry, the researcher reuses that entry's slug (do not mint a new one — consistent slugs are how influence counts accumulate) and annotates the SOURCE block with `(bib: cited N times across M projects)` when the entry's influence count is 2 or more.
+
 After every SOURCE block, the researcher emits a `CITE:` tag:
 
 ```

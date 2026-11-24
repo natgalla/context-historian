@@ -19,6 +19,12 @@ else
   HISTORY_DIR="$HOME/.claude/history/.journal"
 fi
 
+# Suppress large-context notification when radio is active — the loop is intentionally long-running
+RADIO_ACTIVE=$(python3 -c "import json,sys; d=json.load(open('$HOME/.claude/radio-state.json')); sys.exit(0 if d.get('active') else 1)" 2>/dev/null; echo $?)
+if [ "$RADIO_ACTIVE" -eq 0 ]; then
+  exit 0
+fi
+
 # Fire notification if transcript is large — prompt for manual save while context is live
 PROJECT_KEY=$(echo "$CWD" | tr '/' '-')
 TRANSCRIPT=$(ls -t "$HOME/.claude/projects/$PROJECT_KEY"/*.jsonl 2>/dev/null | head -1)

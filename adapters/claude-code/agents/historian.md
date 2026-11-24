@@ -616,6 +616,8 @@ If a slug is not found or already has a non-`—` `closed` value, skip it and no
 
 Update `<!-- last-updated: <today> -->`.
 
+**Journal sync:** After updating the target `ARCS.md`, check whether `~/.claude/history/.journal/ARCS.md` exists and contains the same slug with `closed: —`. If so, apply the identical close (same `closed` date and `closed-by` value) to the journal entry. This prevents stale-arc false positives when an arc was first seen in a journal session but closed from a project session.
+
 Permitted under history protection rules — ARCS.md in-place update (same permission class as SAVE Step 4b).
 
 ### Step 4 — Report

@@ -22,7 +22,7 @@ The system gets more useful the longer you run it.
 
 - **Decisions index** — `DECISIONS.md` grows into a lifecycle-tracked index of the project's architectural decisions, updated at every `/save`. Decisions that are more than 30 days old **and** were restated within the last 14 days are automatically promoted to `docs/adr/` or `STANDING.md`; those unseen for more than 60 days are retired. (A decision that has simply gone quiet without being reversed is retired, not promoted — the 14-day recency condition is what distinguishes the two.)
 
-- **Arcs index** — `ARCS.md` tracks ongoing and completed work arcs. To start tracking an arc, prefix an OPEN item with a kebab-case slug on first appearance: `[auth-refactor] Replace legacy session tokens`. Carry the same slug forward when the item recurs in later sessions. New arcs are opened automatically when a slugged OPEN item first appears; they close when the item moves to DONE. Once any arcs exist, `TIMELINE.md` leads with arc-organized sections (one per work arc, open arcs first) followed by a chronological section for any day files not referenced in any arc — both views coexist in one file. Stale arcs (open more than 60 days, quiet more than 30 days) are surfaced at `/save` time for user confirmation — never auto-closed.
+- **Arcs index** — `ARCS.md` tracks ongoing and completed work arcs. To start tracking an arc, prefix an OPEN item with a kebab-case slug on first appearance: `[auth-refactor] Replace legacy session tokens`. Carry the same slug forward when the item recurs in later sessions. New arcs are opened automatically when a slugged OPEN item first appears; they close when the item moves to DONE. Once any arcs exist, `TIMELINE.md` leads with arc-organized sections (one per work arc, open arcs first) followed by a chronological section for any day files not referenced in any arc — both views coexist in one file. Stale arcs (open more than 60 days, quiet more than 30 days) are surfaced at `/save` time for resolution. If a stale arc references a PR that is merged or closed, `/save` auto-closes it using that as evidence. Arcs without clear evidence require an explicit verdict before closing.
 
 - **Split-history consolidation** — if the same project accumulated history under two different directory names (a rename, dots-vs-hyphens drift, or a session that ran before a remote was set), the historian detects this during `/save` and prompts you to consolidate. It shows both ranges, explains which signals aligned, and proposes a canonical directory. You choose to consolidate, keep them separate, or cancel — nothing merges without confirmation.
 
@@ -34,7 +34,7 @@ The system gets more useful the longer you run it.
 
 ## What gets stored
 
-History files live at `$HISTORY_ROOT/<project-name>/YYYY-MM-DD.md` (eg. the default for Claude Code is `~/.claude/history`). For sessions with no git repo — stand-alone tasks, exploratory sessions, anything outside a project directory — files go to `$HISTORY_ROOT/.journal/YYYY-MM-DD.md` and the file header uses `journal` as the project label. Each file is a short structured summary with per-section caps (STATE: 2 sentences, DECISIONS: 10 bullets, DONE: 15 bullets, OPEN: 5 bullets):
+History files live at `$HISTORY_ROOT/<project-name>/YYYY-MM-DD.md` (eg. the default for Claude Code is `~/.claude/history`). For sessions with no git repo — stand-alone tasks, exploratory sessions, anything outside a project directory — files go to `$HISTORY_ROOT/.journal/YYYY-MM-DD.md` and the file header uses `journal` as the project label. Each file is a short structured summary with per-section caps (STATE: 1-2 sentences, DECISIONS: 10 bullets, DONE: 15 bullets, OPEN: 5 bullets):
 
 ```
 # my-app — 2025-11-14
@@ -127,6 +127,7 @@ This step is **graceful** — if no tags are found in a session, the historian r
 
 - **Source:** https://stripe.com/docs/api/idempotent_requests
 - **Accessed:** 2025-11-14
+- **Conclusion:** Idempotency keys make Stripe charge attempts safe to retry without double-charging.
 - **Decision:** Use idempotency keys on all charge attempts to prevent double-charges on retry
 - **Sessions:** 2025-11-14, 2025-11-21
 ```
