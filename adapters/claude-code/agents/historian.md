@@ -116,7 +116,7 @@ SAVE_TIME=$(date +%H:%M:%S)
 
 **DECISIONS** — bullets, one per line: `- [HH:MM:SS] <decision> — <why>`. Only lasting decisions; skip process micro-decisions. Max 10 bullets.
 
-**DONE** — bullets: `- [HH:MM:SS] <what changed> (<file or commit ref>)`. Do not list reverted work. Max 15 bullets; if more, list the 15 most significant and append "N additional commits — see git log".
+**DONE** — bullets: `- [HH:MM:SS] <what completed> (<file or commit ref if applicable>)`. Any meaningful work finished: code changes, documents reviewed, reports iterated, emails or messages sent, decisions researched. Do not list reverted work. Max 15 bullets; if more, list the 15 most significant and append "N additional commits — see git log".
 
 **OPEN** — unresolved questions, parked work, or known issues not addressed. Omit if empty. Ongoing arcs use slug syntax on first appearance: `[arc-slug] <description>`. Max 5 bullets.
 

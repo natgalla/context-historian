@@ -5,9 +5,7 @@ Before spawning the historian, perform a pre-check and then synthesize a briefin
 Synthesize the briefing first (see below), then evaluate:
 
 - **No tool calls or file changes** — report "Nothing to save — no changes recorded this session" and stop.
-- **DECISIONS and OPEN both empty after synthesis** — present a choice and wait for an explicit selection before proceeding:
-  - **Full save** — synthesized briefing, full index maintenance (DECISIONS.md, ARCS.md, TIMELINE.md). Higher cost.
-  - **BACKFILL** — git-only reconstruction, no synthesis, no index maintenance. Cheaper and sufficient when there are no decisions or open items to capture.
+- **DECISIONS and OPEN both empty after synthesis** — proceed with a full save. No gate.
 
 ## Briefing synthesis
 
@@ -17,7 +15,7 @@ The historian runs in an isolated context — it receives no parent conversation
 
 **DECISIONS** — `- [HH:MM:SS] <decision> — <why>`. Lasting decisions only; omit micro-decisions. Max 10.
 
-**DONE** — `- [HH:MM:SS] <what changed> (<file or commit ref>)`. Confirmed changes only; no reverted work. Max 15.
+**DONE** — `- [HH:MM:SS] <what completed> (<file or commit ref if applicable>)`. Any meaningful work finished: code changes, documents reviewed, reports iterated, emails or messages sent, decisions researched. No reverted work. Max 15.
 
 **OPEN** — Unresolved items; omit if empty. Arc slug syntax: `[arc-slug] <description>`. Max 5. Do not open arcs for pending CI runs — CI resolves itself and cannot be tracked or closed by the historian.
 
